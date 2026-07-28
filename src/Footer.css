@@ -1,0 +1,50 @@
+.Net_India{
+    color: #ffffffb3;
+    font-size: 14px;
+    font-family:'Helvetica Neue', 'Segoe UI', 'Roboto', 'Ubuntu', 'sans-serif';
+    font-weight: 400;
+    
+}
+/* Container Wrapper */
+.lang-select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Base Select Button Styling */
+.netflix-lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(15, 15, 15, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 6px 32px 6px 36px; /* 36px leaves enough space for the icon on left */
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Hover & Focus state matching Netflix */
+.netflix-lang-select:hover,
+.netflix-lang-select:focus {
+  border-color: #ffffff;
+}
+
+.netflix-lang-select focus-visible {
+  outline: 2px solid #ffffff;
+}
+
+.lang-icon-left {
+  left: 12px;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lang-icon-right {
+  right: 12px;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 2;
+}

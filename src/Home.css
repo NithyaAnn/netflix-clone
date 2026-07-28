@@ -1,0 +1,26 @@
+/* =========================================================
+   CONTROL YOUR PADDING HERE
+   Change `--section-padding-x` to adjust left & right padding
+   across TrendingNow, ReasonsToJoin, and FAQ all at once!
+   ========================================================= */
+:root {
+  --section-padding-x: 6rem; /* Try 2rem, 4rem, 50px, etc. */
+}
+
+/* Apply uniform horizontal padding to all main section containers */
+.custom-section-container {
+  padding-left: var(--section-padding-x) !important;
+  padding-right: var(--section-padding-x) !important;
+}
+
+/* Black Background Wrapper */
+.Body {
+  background-color: black;
+}
+
+/* Responsive adjustments for mobile screens */
+@media (max-width: 768px) {
+  :root {
+    --section-padding-x: 1.25rem;
+  }
+}
