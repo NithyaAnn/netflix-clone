@@ -4,6 +4,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 function Hero() {
   const [email, setEmail] = useState('');
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,9 +14,7 @@ function Hero() {
   return (
     <div 
       className="text-white text-center py-5 d-flex align-items-center justify-content-center"
-      style={{
-        minHeight: '80vh',
-      }}
+      style={{ minHeight: '80vh' }}
     >
       <div className="container px-3" style={{ maxWidth: '800px' }}>
         <h1 className="display-4 fw-bold mb-3">
@@ -32,23 +31,27 @@ function Hero() {
         <form 
           onSubmit={handleSubmit} 
           className="d-flex flex-column flex-md-row gap-2 justify-content-center align-items-center mx-auto"
-          style={{ maxWidth: '650px' }} /* Controls total combined width limit */
+          style={{ maxWidth: '650px' }}
         >
-          {/* Custom Sized Email Input */}
+          {/* Custom Sized Email Input with Hover Effect */}
           <input 
             type="email" 
-            className="form-control text-white border-secondary"
+            className="form-control text-white"
             placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             required
             data-bs-theme="dark"
             style={{
               width: '100%',
-              maxWidth: '350px',   /* <--- ADJUST EMAIL INPUT WIDTH HERE */
-              height: '56px',       /* <--- ADJUST HEIGHT HERE */
+              maxWidth: '350px',
+              height: '56px',
               fontSize: '1rem',
-              backgroundColor: 'rgba(22, 22, 22, 0.7)'
+              backgroundColor: isHovered ? 'rgba(15, 15, 15, 0.85)' : 'rgba(22, 22, 22, 0.7)',
+              borderColor: isHovered ? '#ffffff' : 'rgba(255, 255, 255, 0.3)',
+              transition: 'border-color 0.2s ease, background-color 0.2s ease'
             }}
           />
 
@@ -59,9 +62,9 @@ function Hero() {
             style={{ 
               backgroundColor: '#E50914',
               width: '100%',
-              maxWidth: '220px',   /* <--- ADJUST BUTTON WIDTH HERE */
-              height: '56px',       /* <--- ADJUST HEIGHT HERE */
-              fontSize: '1.25rem'   /* <--- ADJUST BUTTON TEXT SIZE HERE */
+              maxWidth: '220px',
+              height: '56px',
+              fontSize: '1.25rem'
             }}
           >
             Try 7 Days for ₹0 &gt;

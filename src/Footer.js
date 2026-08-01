@@ -3,6 +3,7 @@ import './Footer.css';
 
 function Footer() {
   const [email, setEmail] = useState('');
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -41,14 +42,25 @@ function Footer() {
         >
           <div className="col-12 col-md-7">
             <input 
-              type="email" 
-              className="form-control form-control-lg bg-dark text-white border-secondary"
-              placeholder="Email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              data-bs-theme="dark"
-            />
+            type="email" 
+            className="form-control text-white"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            required
+            data-bs-theme="dark"
+            style={{
+              width: '100%',
+              maxWidth: '350px',
+              height: '56px',
+              fontSize: '1rem',
+              backgroundColor: isHovered ? 'rgba(15, 15, 15, 0.85)' : 'rgba(22, 22, 22, 0.7)',
+              borderColor: isHovered ? '#ffffff' : 'rgba(255, 255, 255, 0.3)',
+              transition: 'border-color 0.2s ease, background-color 0.2s ease'
+            }}
+          />
           </div>
           <div className="col-12 col-md-5">
             <button 

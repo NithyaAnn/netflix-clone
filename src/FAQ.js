@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 function FAQ() {
   const [openIdx, setOpenIdx] = useState(null);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   const faqs = [
     { 
@@ -32,21 +33,34 @@ function FAQ() {
 
   return (
     <section className="container custom-section-container py-5 text-white">
-      <h4 className="fw-bold lh-sm" style={{fontFamily:"Sans-serif"}}>Frequently Asked Questions</h4>
+      <h4 className="fw-bold lh-sm mb-4" style={{ fontFamily: "Sans-serif" }}>Frequently Asked Questions</h4>
       
       <div className="d-flex flex-column gap-2">
         {faqs.map((faq, i) => (
           <div key={i} className="bg-dark rounded-1 overflow-hidden">
             <button 
-              className="btn btn-dark w-100 text-start p-3 d-flex justify-content-between align-items-center fs-5 text-white border-0"
+              className="btn w-100 text-start p-3 d-flex justify-content-between align-items-center fs-5 text-white border-0"
               onClick={() => setOpenIdx(openIdx === i ? null : i)}
-              style={{ backgroundColor: '#2d2d2d' }}
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              style={{ 
+                backgroundColor: hoveredIdx === i ? '#414141' : '#2d2d2d',
+                transition: 'background-color 0.2s ease-in-out'
+              }}
             >
-              <span style={{fontSize:'26px'}}>{faq.q}</span>
+              <span style={{ fontSize: '26px' }}>{faq.q}</span>
               <span className="display-3 fs-1">{openIdx === i ? '×' : '+'}</span>
             </button>
             {openIdx === i && (
-              <div className="p-3 border-top border-dark" style={{ backgroundColor: '#2d2d2d', whiteSpace: 'pre-line' , fontSize:'26px'}}>
+              <div 
+                className="p-3 border-top border-dark" 
+                style={{ 
+                  backgroundColor: '#2d2d2d', 
+                  whiteSpace: 'pre-line', 
+                  fontSize: '26px',
+                  borderColor: '#000'
+                }}
+              >
                 {faq.a}
               </div>
             )}
